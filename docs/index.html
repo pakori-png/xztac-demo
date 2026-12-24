@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>xztac-demo | Explainable Zero Trust Access Control</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --surface: #ffffff;
+    --ink: #122033;
+    --muted: #52627a;
+    --line: #d9e1ec;
+    --accent: #1d4ed8;
+    --accent-soft: #e8f0fe;
+    --good: #0f766e;
+    --warn: #b45309;
+    --bad: #b91c1c;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 18px 56px; }
+  header {
+    background: linear-gradient(135deg, #0f1f3d 0%, #1e3a8a 100%);
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 28px 28px 24px;
+    margin-bottom: 18px;
+  }
+  header .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin: 0 0 8px;
+  }
+  header h1 { margin: 0 0 8px; font-size: 28px; font-weight: 700; }
+  header p { margin: 0; max-width: 820px; color: #dbeafe; font-size: 15px; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .pill {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 12px;
+    color: #eff6ff;
+  }
+  .banner {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    color: #78350f;
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    font-size: 13px;
+    margin-bottom: 18px;
+  }
+  .launcher {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 20px;
+  }
+  .launcher strong { display: block; font-size: 15px; }
+  .launcher span { color: var(--muted); font-size: 13px; }
+  .btn {
+    display: inline-block;
+    padding: 9px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .btn.disabled { opacity: 0.65; cursor: not-allowed; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  .kpi .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi .val { font-size: 26px; font-weight: 700; margin: 4px 0 2px; }
+  .kpi .sub { font-size: 12px; color: var(--muted); }
+  nav.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  nav.tabs button {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  nav.tabs button.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+  .panel {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .panel.active { display: block; }
+  h2 { margin: 0 0 6px; font-size: 19px; }
+  .desc { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); }
+  .metric-bar-row { margin-bottom: 12px; }
+  .metric-bar-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
+  .bar-track { height: 12px; background: #e9eef5; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+  .bar-fill.alt { background: var(--good); }
+  .bar-fill.warn { background: var(--warn); }
+  .bar-fill.bad { background: var(--bad); }
+  .table-wrap { overflow-x: auto; margin-top: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; white-space: normal; }
+  th { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; background: #f8fafc; }
+  tr.highlight td { background: var(--accent-soft); font-weight: 600; }
+  .metric-select { margin-bottom: 14px; display: flex; align-items: center; gap: 10px; font-size: 13px; }
+  select { padding: 6px 10px; border-radius: 6px; border: 1px solid var(--line); font-size: 13px; }
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+  ol.steps { padding-left: 20px; margin: 8px 0 0; font-size: 14px; }
+  ol.steps li { margin-bottom: 8px; }
+  code { background: #eef2f7; padding: 2px 6px; border-radius: 5px; font-size: 12.5px; }
+  footer { margin-top: 24px; font-size: 12px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">xztac-demo &middot; University of Port Harcourt MSc Research Prototype</p>
+    <h1>Explainable Zero Trust Access Control</h1>
+    <p>Interactive evaluation explorer for Igwe Chukwu Walter (G2025/MSC/CPSS/CSS/FT/024), covering hybrid cloud insider-threat mitigation using Isolation Forest, Random Forest, six-signal risk scoring, and LIME explanations.</p>
+    <div class="pill-row">
+      <span class="pill">10-seed simulated evaluation</span>
+      <span class="pill">250,701 test access events</span>
+      <span class="pill">ADFA-LD 5-fold x 3 repeats</span>
+      <span class="pill">Zero fabricated metrics</span>
+    </div>
+  </header>
+
+  <div class="banner">
+    <strong>Simulated prototype notice:</strong> All users, files, and access requests in <code>xztac-demo</code> are simulated. Do not use this system to protect real infrastructure. Figures below are computed directly from the committed CSV files in <code>results/</code>.
+  </div>
+
+  <div class="launcher">
+    <div>
+      <strong>Prototype Backend &amp; Local Run</strong>
+      <span>This static page displays the real committed CSV evaluation results. To run the interactive Flask login app, start <code>python app.py</code> or build the included <code>Dockerfile</code> (port 7860).</span>
+    </div>
+    <div>
+      <a class="btn primary" href="#tab-overview" onclick="document.querySelector('[data-tab=overview]').click();return false;">View 5-Min Walkthrough</a>
+    </div>
+  </div>
+
+  <div class="kpi-grid" id="kpis"></div>
+
+  <nav class="tabs" role="tablist">
+    <button class="active" data-tab="overview">Overview &amp; Walkthrough</button>
+    <button data-tab="systems">Access Systems</button>
+    <button data-tab="models">Models &amp; Ablation</button>
+    <button data-tab="bands">Weights &amp; Bands</button>
+    <button data-tab="adfa">ADFA-LD &amp; Unseen</button>
+  </nav>
+
+  <section class="panel active" id="tab-overview">
+    <h2>Five-Minute Test Walkthrough</h2>
+    <p class="desc">When the live Flask app opens, sign in with one of the simulated accounts below (<code>ada</code>, <code>bola</code>, <code>chidi</code>, or <code>secadmin</code>; default simulated demo password <code>ZeroTrust-Demo</code> unless overridden with <code>DEMO_PASSWORD</code>).</p>
+    <div class="two-col">
+      <div>
+        <ol class="steps">
+          <li>Sign in as <code>ada</code> (staff), enter the displayed second-factor code, and click <strong>Send request</strong>. An ordinary request is granted.</li>
+          <li>Switch action to <strong>download</strong>, size <code>60</code> MB, hour <code>20</code>. Extra authentication (step-up) is requested with plain-language reasons.</li>
+          <li>Choose an unknown device, location <strong>Unknown</strong>, and enable <strong>VPN</strong>. The request is restricted.</li>
+          <li>Sign out, sign in as <code>bola</code> (senior staff) without the second factor, and request a level 4 Finance file (download, <code>900</code> MB, hour <code>2</code>, unknown device, Unknown location, VPN, 5 failed sign-ins, data leaving the organisation). Access is denied and the account is suspended.</li>
+          <li>Sign in as <code>secadmin</code>, open the audit decision, inspect the explanation and counterfactual guidance, record a judgement, and restore the account.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Key Empirical Findings</h3>
+        <div id="overview-notes"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-systems">
+    <h2>Access-Control Systems Comparison (10 Seeds)</h2>
+    <p class="desc">Mean &plusmn; SD across 10 independent simulated organisations (250,701 total test events, 3,574 malicious events, 120 simulated insiders).</p>
+    <div class="metric-select">
+      <label for="sys-metric">Chart metric:</label>
+      <select id="sys-metric">
+        <option value="f1">F1 score</option>
+        <option value="roc_auc">ROC-AUC</option>
+        <option value="pr_auc">PR-AUC</option>
+        <option value="recall">Recall</option>
+        <option value="precision">Precision</option>
+        <option value="fpr">False Positive Rate (lower is better)</option>
+      </select>
+    </div>
+    <div id="sys-bars"></div>
+    <div class="table-wrap"><table id="sys-table"></table></div>
+  </section>
+
+  <section class="panel" id="tab-models">
+    <h2>Detector Models &amp; Component Ablation (10 Seeds)</h2>
+    <p class="desc">Side-by-side comparison of candidate ML detectors (<code>access_models.csv</code>) and risk-score component ablations (<code>access_ablation.csv</code>).</p>
+    <h3>Candidate Behaviour Models</h3>
+    <div class="table-wrap"><table id="mod-table"></table></div>
+    <h3 style="margin-top:22px;">Risk-Score Component Ablation</h3>
+    <div class="table-wrap"><table id="abl-table"></table></div>
+  </section>
+
+  <section class="panel" id="tab-bands">
+    <h2>Learned Risk Weights &amp; Decision Bands</h2>
+    <p class="desc">Mean component weights across 10 seeds (<code>access_weights.csv</code>) and total routing counts across 247,127 benign vs 3,574 malicious test events (<code>access_bands.csv</code>).</p>
+    <div class="two-col">
+      <div>
+        <h3>Risk-Score Weights</h3>
+        <div id="weight-bars"></div>
+      </div>
+      <div>
+        <h3>Decision Routing Breakdown</h3>
+        <div id="band-summary"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-adfa">
+    <h2>ADFA-LD Host Intrusion &amp; Unseen Scenarios</h2>
+    <p class="desc">External validation on ADFA-LD (5-fold cross-validation, 3 repeats = 15 folds) plus held-out unseen attack families and unseen insider scenarios.</p>
+    <div class="two-col">
+      <div>
+        <h3>ADFA-LD 15-Fold Mean &plusmn; SD</h3>
+        <div class="table-wrap"><table id="adfa-summary-table"></table></div>
+      </div>
+      <div>
+        <h3>ADFA-LD Unseen Attack Families</h3>
+        <div class="table-wrap"><table id="adfa-unseen-table"></table></div>
+      </div>
+    </div>
+    <h3 style="margin-top:22px;">Unseen Insider Scenarios (5 Seeds, <code>access_unseen.csv</code>)</h3>
+    <div class="table-wrap"><table id="unseen-table"></table></div>
+  </section>
+
+  <footer>
+    <code>xztac-demo</code> &middot; Igwe Chukwu Walter (G2025/MSC/CPSS/CSS/FT/024), University of Port Harcourt. Prototype code, tests, and simulator written with Claude (Anthropic) in December 2026 and declared in the dissertation.
+  </footer>
+</div>
+
+<script>
+const DATA = {"systems": [{"name": "RBAC", "seeds": 10, "insiders_caught": 26, "insiders_total": 120, "precision": {"mean": 0.4016, "sd": 0.0698}, "recall": {"mean": 0.1859, "sd": 0.0433}, "f1": {"mean": 0.2526, "sd": 0.051}, "fpr": {"mean": 0.0039, "sd": 0.0005}, "fnr": {"mean": 0.8141, "sd": 0.0433}, "roc_auc": {"mean": 0.591, "sd": 0.0215}, "pr_auc": {"mean": 0.0881, "sd": 0.0266}, "accuracy": {"mean": 0.9845, "sd": 0.0017}}, {"name": "ABAC", "seeds": 10, "insiders_caught": 114, "insiders_total": 120, "precision": {"mean": 0.1992, "sd": 0.0669}, "recall": {"mean": 0.4246, "sd": 0.0398}, "f1": {"mean": 0.2666, "sd": 0.0659}, "fpr": {"mean": 0.0272, "sd": 0.0097}, "fnr": {"mean": 0.5754, "sd": 0.0398}, "roc_auc": {"mean": 0.6987, "sd": 0.0212}, "pr_auc": {"mean": 0.094, "sd": 0.0332}, "accuracy": {"mean": 0.965, "sd": 0.0099}}, {"name": "Zero Trust, rules only", "seeds": 10, "insiders_caught": 60, "insiders_total": 120, "precision": {"mean": 0.4526, "sd": 0.1009}, "recall": {"mean": 0.2503, "sd": 0.0682}, "f1": {"mean": 0.3203, "sd": 0.0777}, "fpr": {"mean": 0.0043, "sd": 0.0011}, "fnr": {"mean": 0.7497, "sd": 0.0682}, "roc_auc": {"mean": 0.8739, "sd": 0.0367}, "pr_auc": {"mean": 0.1975, "sd": 0.0624}, "accuracy": {"mean": 0.9851, "sd": 0.0022}}, {"name": "Zero Trust, neural network (non-explainable)", "seeds": 10, "insiders_caught": 119, "insiders_total": 120, "precision": {"mean": 0.6673, "sd": 0.0545}, "recall": {"mean": 0.6823, "sd": 0.0511}, "f1": {"mean": 0.6735, "sd": 0.044}, "fpr": {"mean": 0.0049, "sd": 0.0007}, "fnr": {"mean": 0.3177, "sd": 0.0511}, "roc_auc": {"mean": 0.9738, "sd": 0.0074}, "pr_auc": {"mean": 0.5044, "sd": 0.0553}, "accuracy": {"mean": 0.9907, "sd": 0.0011}}, {"name": "Proposed system", "seeds": 10, "insiders_caught": 119, "insiders_total": 120, "precision": {"mean": 0.6547, "sd": 0.0503}, "recall": {"mean": 0.6463, "sd": 0.0754}, "f1": {"mean": 0.649, "sd": 0.0541}, "fpr": {"mean": 0.0048, "sd": 0.0005}, "fnr": {"mean": 0.3537, "sd": 0.0754}, "roc_auc": {"mean": 0.9845, "sd": 0.0046}, "pr_auc": {"mean": 0.5104, "sd": 0.0591}, "accuracy": {"mean": 0.9902, "sd": 0.0012}}], "models": [{"name": "Logistic Regression", "seeds": 10, "precision": {"mean": 0.6882, "sd": 0.063}, "recall": {"mean": 0.7361, "sd": 0.0554}, "f1": {"mean": 0.7085, "sd": 0.0382}, "fpr": {"mean": 0.0049, "sd": 0.0016}, "roc_auc": {"mean": 0.9809, "sd": 0.0049}, "pr_auc": {"mean": 0.7343, "sd": 0.0415}}, {"name": "Decision Tree", "seeds": 10, "precision": {"mean": 0.494, "sd": 0.126}, "recall": {"mean": 0.6579, "sd": 0.0745}, "f1": {"mean": 0.5509, "sd": 0.0686}, "fpr": {"mean": 0.0107, "sd": 0.0052}, "roc_auc": {"mean": 0.8761, "sd": 0.0303}, "pr_auc": {"mean": 0.5162, "sd": 0.075}}, {"name": "Gradient Boosting", "seeds": 10, "precision": {"mean": 0.6674, "sd": 0.0654}, "recall": {"mean": 0.772, "sd": 0.0408}, "f1": {"mean": 0.7147, "sd": 0.0479}, "fpr": {"mean": 0.0056, "sd": 0.0014}, "roc_auc": {"mean": 0.9832, "sd": 0.0084}, "pr_auc": {"mean": 0.7925, "sd": 0.0541}}, {"name": "Neural Network", "seeds": 10, "precision": {"mean": 0.798, "sd": 0.0774}, "recall": {"mean": 0.7165, "sd": 0.0621}, "f1": {"mean": 0.7509, "sd": 0.0398}, "fpr": {"mean": 0.0027, "sd": 0.0014}, "roc_auc": {"mean": 0.9826, "sd": 0.0053}, "pr_auc": {"mean": 0.821, "sd": 0.0397}}, {"name": "Isolation Forest alone", "seeds": 10, "precision": {"mean": 0.5409, "sd": 0.0735}, "recall": {"mean": 0.5439, "sd": 0.0861}, "f1": {"mean": 0.5385, "sd": 0.0604}, "fpr": {"mean": 0.0067, "sd": 0.0016}, "roc_auc": {"mean": 0.9575, "sd": 0.0127}, "pr_auc": {"mean": 0.571, "sd": 0.0813}}, {"name": "Random Forest alone", "seeds": 10, "precision": {"mean": 0.6945, "sd": 0.0894}, "recall": {"mean": 0.7569, "sd": 0.0639}, "f1": {"mean": 0.7191, "sd": 0.0495}, "fpr": {"mean": 0.0049, "sd": 0.0019}, "roc_auc": {"mean": 0.9863, "sd": 0.0048}, "pr_auc": {"mean": 0.8045, "sd": 0.0569}}, {"name": "Isolation Forest + Random Forest (selected)", "seeds": 10, "precision": {"mean": 0.6841, "sd": 0.0837}, "recall": {"mean": 0.7591, "sd": 0.0621}, "f1": {"mean": 0.716, "sd": 0.0573}, "fpr": {"mean": 0.0052, "sd": 0.002}, "roc_auc": {"mean": 0.9844, "sd": 0.006}, "pr_auc": {"mean": 0.8028, "sd": 0.0562}}], "ablation": [{"name": "full score", "seeds": 10, "precision": {"mean": 0.6547, "sd": 0.0503}, "recall": {"mean": 0.6463, "sd": 0.0754}, "f1": {"mean": 0.649, "sd": 0.0541}, "fpr": {"mean": 0.0048, "sd": 0.0005}, "fnr": {"mean": 0.3537, "sd": 0.0754}}, {"name": "without identity, device and location", "seeds": 10, "precision": {"mean": 0.646, "sd": 0.0514}, "recall": {"mean": 0.6146, "sd": 0.0762}, "f1": {"mean": 0.6282, "sd": 0.0551}, "fpr": {"mean": 0.0048, "sd": 0.0005}, "fnr": {"mean": 0.3854, "sd": 0.0762}}, {"name": "without sensitivity and privilege", "seeds": 10, "precision": {"mean": 0.6574, "sd": 0.0532}, "recall": {"mean": 0.615, "sd": 0.0766}, "f1": {"mean": 0.6338, "sd": 0.0563}, "fpr": {"mean": 0.0045, "sd": 0.0005}, "fnr": {"mean": 0.385, "sd": 0.0766}}, {"name": "without behaviour", "seeds": 10, "precision": {"mean": 0.4526, "sd": 0.1009}, "recall": {"mean": 0.2503, "sd": 0.0682}, "f1": {"mean": 0.3203, "sd": 0.0777}, "fpr": {"mean": 0.0043, "sd": 0.0011}, "fnr": {"mean": 0.7497, "sd": 0.0682}}], "weights": {"identity": {"mean": 0.0432, "sd": 0.0057}, "device": {"mean": 0.0393, "sd": 0.0026}, "location": {"mean": 0.0335, "sd": 0.0036}, "behaviour": {"mean": 0.7924, "sd": 0.0415}, "sensitivity": {"mean": 0.0359, "sd": 0.0113}, "privilege": {"mean": 0.0557, "sd": 0.0407}}, "bands": {"0": {"n": 247127, "grant": 242257, "step_up": 3674, "restrict": 224, "deny": 972}, "1": {"n": 3574, "grant": 364, "step_up": 894, "restrict": 1161, "deny": 1155}}, "adfa_folds": {"accuracy": {"mean": 0.9704, "sd": 0.0053}, "precision": {"mean": 0.8869, "sd": 0.0229}, "recall": {"mean": 0.8762, "sd": 0.0449}, "f1": {"mean": 0.8807, "sd": 0.0233}, "fpr": {"mean": 0.0161, "sd": 0.0039}, "roc_auc": {"mean": 0.9879, "sd": 0.008}, "pr_auc": {"mean": 0.9376, "sd": 0.0278}}, "adfa_unseen": [{"attack": "Adduser", "n": 91, "caught": 66, "rate": 0.7253, "fp": 17, "normal": 1000, "fpr": 0.017}, {"attack": "Hydra_FTP", "n": 162, "caught": 123, "rate": 0.7593, "fp": 18, "normal": 1000, "fpr": 0.018}, {"attack": "Hydra_SSH", "n": 176, "caught": 111, "rate": 0.6307, "fp": 22, "normal": 1000, "fpr": 0.022}, {"attack": "Java_Meterpreter", "n": 124, "caught": 76, "rate": 0.6129, "fp": 18, "normal": 1000, "fpr": 0.018}, {"attack": "Meterpreter", "n": 75, "caught": 57, "rate": 0.76, "fp": 23, "normal": 1000, "fpr": 0.023}, {"attack": "Web_Shell", "n": 118, "caught": 62, "rate": 0.5254, "fp": 20, "normal": 1000, "fpr": 0.02}], "unseen_scenarios": [{"scenario": "privilege_misuse", "n": 319, "unseen": 106, "unseen_rate": 0.3323, "seen": 214, "seen_rate": 0.6708}, {"scenario": "compromised_credentials", "n": 395, "unseen": 139, "unseen_rate": 0.3519, "seen": 222, "seen_rate": 0.562}, {"scenario": "abnormal_data_access", "n": 271, "unseen": 93, "unseen_rate": 0.3432, "seen": 150, "seen_rate": 0.5535}, {"scenario": "unauthorised_transfer", "n": 293, "unseen": 109, "unseen_rate": 0.372, "seen": 179, "seen_rate": 0.6109}, {"scenario": "suspicious_login", "n": 319, "unseen": 59, "unseen_rate": 0.185, "seen": 156, "seen_rate": 0.489}, {"scenario": "beyond_responsibility", "n": 266, "unseen": 262, "unseen_rate": 0.985, "seen": 264, "seen_rate": 0.9925}], "seed1_rss_mb": 397.5, "max_rss_mb": 569.6, "fit_s_mean": 4.2, "fit_s_sd": 0.45, "total_test_events": 250701, "total_malicious_events": 3574};
+
+const pct = (v) => (v * 100).toFixed(2) + "%";
+const fmtMS = (o) => `${o.mean.toFixed(3)} &plusmn; ${o.sd.toFixed(3)}`;
+
+const prop = DATA.systems.find(s => s.name === "Proposed system");
+const nn = DATA.systems.find(s => s.name.includes("neural network"));
+const rbac = DATA.systems.find(s => s.name === "RBAC");
+
+document.getElementById("kpis").innerHTML = [
+  ["Proposed F1 (10 seeds)", prop.f1.mean.toFixed(3), `SD ${prop.f1.sd.toFixed(3)} vs RBAC ${rbac.f1.mean.toFixed(3)}`],
+  ["Proposed ROC-AUC", prop.roc_auc.mean.toFixed(3), `PR-AUC ${prop.pr_auc.mean.toFixed(3)}`],
+  ["Insiders Caught", `${prop.insiders_caught} / ${prop.insiders_total}`, "Across 10 simulated organisations"],
+  ["ADFA-LD Mean F1", DATA.adfa_folds.f1.mean.toFixed(3), `ROC-AUC ${DATA.adfa_folds.roc_auc.mean.toFixed(3)} (15 folds)`],
+  ["Test Events Evaluated", DATA.total_test_events.toLocaleString("en-GB"), `${DATA.total_malicious_events.toLocaleString("en-GB")} malicious events`]
+].map(([l,v,s]) => `<div class="kpi"><div class="label">${l}</div><div class="val">${v}</div><div class="sub">${s}</div></div>`).join("");
+
+document.getElementById("overview-notes").innerHTML = `
+  <ul style="padding-left:18px;font-size:13.5px;margin:8px 0 0;">
+    <li>The proposed system matches the non-explainable neural network Zero Trust baseline on insiders caught (<strong>${prop.insiders_caught} / ${prop.insiders_total}</strong>) with slightly higher ROC-AUC (<strong>${prop.roc_auc.mean.toFixed(3)}</strong> vs <strong>${nn.roc_auc.mean.toFixed(3)}</strong>) while adding human-readable explanations.</li>
+    <li>Behaviour carries <strong>${pct(DATA.weights.behaviour.mean)}</strong> of the learned risk score; removing behaviour drops recall from <strong>${prop.recall.mean.toFixed(3)}</strong> to <strong>${DATA.ablation.find(a => a.name === "without behaviour").recall.mean.toFixed(3)}</strong>.</li>
+    <li>Average training fit time per seed is <strong>${DATA.fit_s_mean} s</strong> (peak experiment-process RSS reached <strong>${DATA.max_rss_mb} MB</strong> across 10 sequential seeds; seed 1 was <strong>${DATA.seed1_rss_mb} MB</strong>).</li>
+    <li>Simulated-data limitation: results on synthetic organisations must be distinguished from real-world deployment; ADFA-LD provides external host-intrusion validation.</li>
+  </ul>
+`;
+
+function renderSysBars(metric) {
+  const maxVal = metric === "fpr"
+    ? Math.max(...DATA.systems.map(s => s[metric].mean))
+    : 1.0;
+  document.getElementById("sys-bars").innerHTML = DATA.systems.map(s => {
+    const v = s[metric].mean;
+    const w = Math.max(2, (v / maxVal) * 100);
+    const cls = metric === "fpr" ? (v > 0.015 ? "bad" : "alt") : (s.name === "Proposed system" ? "alt" : "");
+    return `<div class="metric-bar-row">
+      <div class="metric-bar-head"><span>${s.name}</span><span>${v.toFixed(4)} (&plusmn; ${s[metric].sd.toFixed(4)})</span></div>
+      <div class="bar-track"><div class="bar-fill ${cls}" style="width:${w.toFixed(1)}%"></div></div>
+    </div>`;
+  }).join("");
+}
+renderSysBars("f1");
+document.getElementById("sys-metric").addEventListener("change", (e) => renderSysBars(e.target.value));
+
+document.getElementById("sys-table").innerHTML =
+  `<thead><tr><th>System</th><th>Precision</th><th>Recall</th><th>F1</th><th>FPR</th><th>ROC-AUC</th><th>PR-AUC</th><th>Insiders</th></tr></thead><tbody>` +
+  DATA.systems.map(s => `<tr class="${s.name === "Proposed system" ? "highlight" : ""}">
+    <td>${s.name}</td>
+    <td>${fmtMS(s.precision)}</td>
+    <td>${fmtMS(s.recall)}</td>
+    <td>${fmtMS(s.f1)}</td>
+    <td>${fmtMS(s.fpr)}</td>
+    <td>${fmtMS(s.roc_auc)}</td>
+    <td>${fmtMS(s.pr_auc)}</td>
+    <td>${s.insiders_caught}/${s.insiders_total}</td>
+  </tr>`).join("") + `</tbody>`;
+
+document.getElementById("mod-table").innerHTML =
+  `<thead><tr><th>Model</th><th>Precision</th><th>Recall</th><th>F1</th><th>FPR</th><th>ROC-AUC</th><th>PR-AUC</th></tr></thead><tbody>` +
+  DATA.models.map(m => `<tr class="${m.name.includes("selected") ? "highlight" : ""}">
+    <td>${m.name}</td>
+    <td>${fmtMS(m.precision)}</td>
+    <td>${fmtMS(m.recall)}</td>
+    <td>${fmtMS(m.f1)}</td>
+    <td>${fmtMS(m.fpr)}</td>
+    <td>${fmtMS(m.roc_auc)}</td>
+    <td>${fmtMS(m.pr_auc)}</td>
+  </tr>`).join("") + `</tbody>`;
+
+document.getElementById("abl-table").innerHTML =
+  `<thead><tr><th>Variant</th><th>Precision</th><th>Recall</th><th>F1</th><th>FPR</th><th>FNR</th></tr></thead><tbody>` +
+  DATA.ablation.map(a => `<tr class="${a.name === "full score" ? "highlight" : ""}">
+    <td>${a.name}</td>
+    <td>${fmtMS(a.precision)}</td>
+    <td>${fmtMS(a.recall)}</td>
+    <td>${fmtMS(a.f1)}</td>
+    <td>${fmtMS(a.fpr)}</td>
+    <td>${fmtMS(a.fnr)}</td>
+  </tr>`).join("") + `</tbody>`;
+
+document.getElementById("weight-bars").innerHTML = Object.entries(DATA.weights).map(([k, o]) => `
+  <div class="metric-bar-row">
+    <div class="metric-bar-head"><span style="text-transform:capitalize">${k}</span><span>${pct(o.mean)} (&plusmn; ${(o.sd * 100).toFixed(2)} pp)</span></div>
+    <div class="bar-track"><div class="bar-fill ${k === "behaviour" ? "alt" : ""}" style="width:${(o.mean * 100).toFixed(1)}%"></div></div>
+  </div>
+`).join("");
+
+const renderBandBlock = (title, obj) => {
+  const items = [
+    ["Grant", obj.grant, "alt"],
+    ["Step-up (MFA / re-auth)", obj.step_up, "warn"],
+    ["Restrict", obj.restrict, "warn"],
+    ["Deny", obj.deny, "bad"],
+  ];
+  return `<div style="margin-bottom:16px;"><strong>${title} (${obj.n.toLocaleString("en-GB")} events)</strong>` +
+    items.map(([lbl, cnt, cls]) => {
+      const p = (cnt / obj.n) * 100;
+      return `<div class="metric-bar-row" style="margin-top:6px;">
+        <div class="metric-bar-head"><span>${lbl}</span><span>${cnt.toLocaleString("en-GB")} (${p.toFixed(2)}%)</span></div>
+        <div class="bar-track"><div class="bar-fill ${cls}" style="width:${Math.max(0.5, p).toFixed(1)}%"></div></div>
+      </div>`;
+    }).join("") + `</div>`;
+};
+document.getElementById("band-summary").innerHTML =
+  renderBandBlock("Ordinary events (label = 0)", DATA.bands["0"]) +
+  renderBandBlock("Malicious events (label = 1)", DATA.bands["1"]);
+
+document.getElementById("adfa-summary-table").innerHTML =
+  `<thead><tr><th>Metric</th><th>Mean &plusmn; SD (15 folds)</th></tr></thead><tbody>` +
+  Object.entries(DATA.adfa_folds).map(([k, o]) => `<tr><td style="text-transform:uppercase">${k}</td><td>${fmtMS(o)}</td></tr>`).join("") +
+  `</tbody>`;
+
+document.getElementById("adfa-unseen-table").innerHTML =
+  `<thead><tr><th>Attack</th><th>Caught / n</th><th>Detection</th><th>FPR (1,000 normal)</th></tr></thead><tbody>` +
+  DATA.adfa_unseen.map(u => `<tr><td>${u.attack}</td><td>${u.caught} / ${u.n}</td><td>${pct(u.rate)}</td><td>${pct(u.fpr)}</td></tr>`).join("") +
+  `</tbody>`;
+
+document.getElementById("unseen-table").innerHTML =
+  `<thead><tr><th>Scenario</th><th>Total n</th><th>Seen rate</th><th>Unseen rate</th></tr></thead><tbody>` +
+  DATA.unseen_scenarios.map(s => `<tr><td>${s.scenario.replaceAll("_", " ")}</td><td>${s.n}</td><td>${pct(s.seen_rate)}</td><td>${pct(s.unseen_rate)}</td></tr>`).join("") +
+  `</tbody>`;
+
+document.querySelectorAll("nav.tabs button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("nav.tabs button").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+  });
+});
+</script>
+</body>
+</html>
