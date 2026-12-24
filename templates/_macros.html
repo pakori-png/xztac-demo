@@ -1,0 +1,9 @@
+{% macro csrf() %}<input type="hidden" name="csrf" value="{{ session.csrf }}">{% endmacro %}
+{% macro explain(r, plain, admin=false) %}
+<h1><span class="tag {{ 'critical' if not r.allowed_by_role else r.band }}">{{ {'GRANT':'Granted','STEP_UP':'Extra authentication needed','RESTRICT':'Restricted, administrator alerted','DENY':'Denied'}[r.decision] }}</span></h1>
+<p>{{ r.text }}</p>{% if r.change and (admin or r.decision=='STEP_UP') %}<p><strong>What would change this:</strong> {{ r.change.steps|join('; ') }} (risk would fall to {{ r.change.new_score }}).</p>{% endif %}
+<h2>How the risk score of {{ r.score }} was built</h2>{% for k,f in r.factors.items() %}<div class="bar"><span>{{ k|capitalize }}</span><i style="width:{{ [f.points*1.2,100]|min }}%"></i><b>{{ f.points }}</b></div>{% endfor %}
+<p class="mute">Below 30: grant. 30 to 59: extra authentication. 60 to 79: restrict and alert. 80 and above: deny and suspend.{% if not r.allowed_by_role %} The role check failed, so access is denied whatever the score.{% endif %}</p>
+<h2>What the behaviour model noticed (SHAP)</h2>{% if not r.reasons %}<p>Nothing that adds a full point of risk.</p>{% else %}<ul>{% for t in r.reasons %}<li>{{ t.text }} <span class="mute">(+{{ t.points }} points)</span></li>{% endfor %}</ul>{% endif %}
+{% if r.lime %}<h2>Second opinion (LIME)</h2>{% if r.lime_reasons %}<ul>{% for x in r.lime_reasons %}<li>{{ x }}</li>{% endfor %}</ul>{% else %}<p>LIME found no strong warning sign.</p>{% endif %}<p class="mute">LIME local fit R² {{ r.lime_r2 }}. Low values mean this second opinion is only a rough guide.</p>{% endif %}
+<p class="mute">Decision {{ r.decision_ms|round(1) }} ms; with explanations {{ r.total_ms|round(1) }} ms.</p>{% endmacro %}
