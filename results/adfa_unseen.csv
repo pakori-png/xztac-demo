@@ -1,0 +1,7 @@
+attack,n,caught,fp,normal
+Adduser,91,66,17,1000
+Hydra_FTP,162,123,18,1000
+Hydra_SSH,176,111,22,1000
+Java_Meterpreter,124,76,18,1000
+Meterpreter,75,57,23,1000
+Web_Shell,118,62,20,1000

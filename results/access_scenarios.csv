@@ -1,0 +1,301 @@
+seed,system,scenario,n,caught
+1,RBAC,privilege_misuse,67,0
+1,RBAC,compromised_credentials,67,0
+1,RBAC,abnormal_data_access,51,0
+1,RBAC,unauthorised_transfer,29,0
+1,RBAC,suspicious_login,36,0
+1,RBAC,beyond_responsibility,72,72
+1,ABAC,privilege_misuse,67,20
+1,ABAC,compromised_credentials,67,20
+1,ABAC,abnormal_data_access,51,7
+1,ABAC,unauthorised_transfer,29,1
+1,ABAC,suspicious_login,36,12
+1,ABAC,beyond_responsibility,72,72
+1,"Zero Trust, rules only",privilege_misuse,67,0
+1,"Zero Trust, rules only",compromised_credentials,67,25
+1,"Zero Trust, rules only",abnormal_data_access,51,0
+1,"Zero Trust, rules only",unauthorised_transfer,29,0
+1,"Zero Trust, rules only",suspicious_login,36,4
+1,"Zero Trust, rules only",beyond_responsibility,72,72
+1,"Zero Trust, neural network (non-explainable)",privilege_misuse,67,40
+1,"Zero Trust, neural network (non-explainable)",compromised_credentials,67,39
+1,"Zero Trust, neural network (non-explainable)",abnormal_data_access,51,17
+1,"Zero Trust, neural network (non-explainable)",unauthorised_transfer,29,9
+1,"Zero Trust, neural network (non-explainable)",suspicious_login,36,16
+1,"Zero Trust, neural network (non-explainable)",beyond_responsibility,72,72
+1,Proposed system,privilege_misuse,67,40
+1,Proposed system,compromised_credentials,67,39
+1,Proposed system,abnormal_data_access,51,23
+1,Proposed system,unauthorised_transfer,29,9
+1,Proposed system,suspicious_login,36,13
+1,Proposed system,beyond_responsibility,72,72
+2,RBAC,privilege_misuse,80,0
+2,RBAC,compromised_credentials,80,0
+2,RBAC,abnormal_data_access,76,6
+2,RBAC,unauthorised_transfer,85,45
+2,RBAC,suspicious_login,63,0
+2,RBAC,beyond_responsibility,47,41
+2,ABAC,privilege_misuse,80,30
+2,ABAC,compromised_credentials,80,18
+2,ABAC,abnormal_data_access,76,12
+2,ABAC,unauthorised_transfer,85,49
+2,ABAC,suspicious_login,63,16
+2,ABAC,beyond_responsibility,47,43
+2,"Zero Trust, rules only",privilege_misuse,80,0
+2,"Zero Trust, rules only",compromised_credentials,80,19
+2,"Zero Trust, rules only",abnormal_data_access,76,6
+2,"Zero Trust, rules only",unauthorised_transfer,85,45
+2,"Zero Trust, rules only",suspicious_login,63,13
+2,"Zero Trust, rules only",beyond_responsibility,47,41
+2,"Zero Trust, neural network (non-explainable)",privilege_misuse,80,45
+2,"Zero Trust, neural network (non-explainable)",compromised_credentials,80,45
+2,"Zero Trust, neural network (non-explainable)",abnormal_data_access,76,34
+2,"Zero Trust, neural network (non-explainable)",unauthorised_transfer,85,72
+2,"Zero Trust, neural network (non-explainable)",suspicious_login,63,38
+2,"Zero Trust, neural network (non-explainable)",beyond_responsibility,47,43
+2,Proposed system,privilege_misuse,80,39
+2,Proposed system,compromised_credentials,80,43
+2,Proposed system,abnormal_data_access,76,45
+2,Proposed system,unauthorised_transfer,85,64
+2,Proposed system,suspicious_login,63,34
+2,Proposed system,beyond_responsibility,47,45
+3,RBAC,privilege_misuse,79,0
+3,RBAC,compromised_credentials,88,0
+3,RBAC,abnormal_data_access,41,8
+3,RBAC,unauthorised_transfer,51,0
+3,RBAC,suspicious_login,104,0
+3,RBAC,beyond_responsibility,45,45
+3,ABAC,privilege_misuse,79,44
+3,ABAC,compromised_credentials,88,35
+3,ABAC,abnormal_data_access,41,12
+3,ABAC,unauthorised_transfer,51,2
+3,ABAC,suspicious_login,104,65
+3,ABAC,beyond_responsibility,45,45
+3,"Zero Trust, rules only",privilege_misuse,79,10
+3,"Zero Trust, rules only",compromised_credentials,88,3
+3,"Zero Trust, rules only",abnormal_data_access,41,8
+3,"Zero Trust, rules only",unauthorised_transfer,51,4
+3,"Zero Trust, rules only",suspicious_login,104,6
+3,"Zero Trust, rules only",beyond_responsibility,45,45
+3,"Zero Trust, neural network (non-explainable)",privilege_misuse,79,67
+3,"Zero Trust, neural network (non-explainable)",compromised_credentials,88,57
+3,"Zero Trust, neural network (non-explainable)",abnormal_data_access,41,21
+3,"Zero Trust, neural network (non-explainable)",unauthorised_transfer,51,25
+3,"Zero Trust, neural network (non-explainable)",suspicious_login,104,75
+3,"Zero Trust, neural network (non-explainable)",beyond_responsibility,45,45
+3,Proposed system,privilege_misuse,79,67
+3,Proposed system,compromised_credentials,88,51
+3,Proposed system,abnormal_data_access,41,18
+3,Proposed system,unauthorised_transfer,51,24
+3,Proposed system,suspicious_login,104,42
+3,Proposed system,beyond_responsibility,45,45
+4,RBAC,privilege_misuse,26,0
+4,RBAC,compromised_credentials,87,0
+4,RBAC,abnormal_data_access,38,7
+4,RBAC,unauthorised_transfer,36,8
+4,RBAC,suspicious_login,71,0
+4,RBAC,beyond_responsibility,52,52
+4,ABAC,privilege_misuse,26,5
+4,ABAC,compromised_credentials,87,30
+4,ABAC,abnormal_data_access,38,9
+4,ABAC,unauthorised_transfer,36,10
+4,ABAC,suspicious_login,71,29
+4,ABAC,beyond_responsibility,52,52
+4,"Zero Trust, rules only",privilege_misuse,26,0
+4,"Zero Trust, rules only",compromised_credentials,87,23
+4,"Zero Trust, rules only",abnormal_data_access,38,7
+4,"Zero Trust, rules only",unauthorised_transfer,36,8
+4,"Zero Trust, rules only",suspicious_login,71,20
+4,"Zero Trust, rules only",beyond_responsibility,52,52
+4,"Zero Trust, neural network (non-explainable)",privilege_misuse,26,22
+4,"Zero Trust, neural network (non-explainable)",compromised_credentials,87,62
+4,"Zero Trust, neural network (non-explainable)",abnormal_data_access,38,24
+4,"Zero Trust, neural network (non-explainable)",unauthorised_transfer,36,23
+4,"Zero Trust, neural network (non-explainable)",suspicious_login,71,47
+4,"Zero Trust, neural network (non-explainable)",beyond_responsibility,52,52
+4,Proposed system,privilege_misuse,26,24
+4,Proposed system,compromised_credentials,87,61
+4,Proposed system,abnormal_data_access,38,27
+4,Proposed system,unauthorised_transfer,36,22
+4,Proposed system,suspicious_login,71,42
+4,Proposed system,beyond_responsibility,52,52
+5,RBAC,privilege_misuse,67,0
+5,RBAC,compromised_credentials,73,0
+5,RBAC,abnormal_data_access,65,0
+5,RBAC,unauthorised_transfer,92,0
+5,RBAC,suspicious_login,45,0
+5,RBAC,beyond_responsibility,50,50
+5,ABAC,privilege_misuse,67,25
+5,ABAC,compromised_credentials,73,32
+5,ABAC,abnormal_data_access,65,9
+5,ABAC,unauthorised_transfer,92,17
+5,ABAC,suspicious_login,45,27
+5,ABAC,beyond_responsibility,50,50
+5,"Zero Trust, rules only",privilege_misuse,67,0
+5,"Zero Trust, rules only",compromised_credentials,73,8
+5,"Zero Trust, rules only",abnormal_data_access,65,0
+5,"Zero Trust, rules only",unauthorised_transfer,92,0
+5,"Zero Trust, rules only",suspicious_login,45,16
+5,"Zero Trust, rules only",beyond_responsibility,50,50
+5,"Zero Trust, neural network (non-explainable)",privilege_misuse,67,47
+5,"Zero Trust, neural network (non-explainable)",compromised_credentials,73,40
+5,"Zero Trust, neural network (non-explainable)",abnormal_data_access,65,45
+5,"Zero Trust, neural network (non-explainable)",unauthorised_transfer,92,69
+5,"Zero Trust, neural network (non-explainable)",suspicious_login,45,32
+5,"Zero Trust, neural network (non-explainable)",beyond_responsibility,50,50
+5,Proposed system,privilege_misuse,67,44
+5,Proposed system,compromised_credentials,73,28
+5,Proposed system,abnormal_data_access,65,37
+5,Proposed system,unauthorised_transfer,92,60
+5,Proposed system,suspicious_login,45,25
+5,Proposed system,beyond_responsibility,50,50
+6,RBAC,privilege_misuse,50,0
+6,RBAC,compromised_credentials,49,0
+6,RBAC,abnormal_data_access,40,0
+6,RBAC,unauthorised_transfer,45,0
+6,RBAC,suspicious_login,77,0
+6,RBAC,beyond_responsibility,76,55
+6,ABAC,privilege_misuse,50,28
+6,ABAC,compromised_credentials,49,9
+6,ABAC,abnormal_data_access,40,5
+6,ABAC,unauthorised_transfer,45,4
+6,ABAC,suspicious_login,77,31
+6,ABAC,beyond_responsibility,76,62
+6,"Zero Trust, rules only",privilege_misuse,50,0
+6,"Zero Trust, rules only",compromised_credentials,49,11
+6,"Zero Trust, rules only",abnormal_data_access,40,0
+6,"Zero Trust, rules only",unauthorised_transfer,45,0
+6,"Zero Trust, rules only",suspicious_login,77,0
+6,"Zero Trust, rules only",beyond_responsibility,76,55
+6,"Zero Trust, neural network (non-explainable)",privilege_misuse,50,29
+6,"Zero Trust, neural network (non-explainable)",compromised_credentials,49,33
+6,"Zero Trust, neural network (non-explainable)",abnormal_data_access,40,7
+6,"Zero Trust, neural network (non-explainable)",unauthorised_transfer,45,21
+6,"Zero Trust, neural network (non-explainable)",suspicious_login,77,64
+6,"Zero Trust, neural network (non-explainable)",beyond_responsibility,76,69
+6,Proposed system,privilege_misuse,50,22
+6,Proposed system,compromised_credentials,49,22
+6,Proposed system,abnormal_data_access,40,9
+6,Proposed system,unauthorised_transfer,45,24
+6,Proposed system,suspicious_login,77,45
+6,Proposed system,beyond_responsibility,76,70
+7,RBAC,privilege_misuse,85,0
+7,RBAC,compromised_credentials,89,23
+7,RBAC,abnormal_data_access,58,0
+7,RBAC,unauthorised_transfer,39,0
+7,RBAC,suspicious_login,53,0
+7,RBAC,beyond_responsibility,82,64
+7,ABAC,privilege_misuse,85,39
+7,ABAC,compromised_credentials,89,59
+7,ABAC,abnormal_data_access,58,3
+7,ABAC,unauthorised_transfer,39,8
+7,ABAC,suspicious_login,53,8
+7,ABAC,beyond_responsibility,82,66
+7,"Zero Trust, rules only",privilege_misuse,85,0
+7,"Zero Trust, rules only",compromised_credentials,89,37
+7,"Zero Trust, rules only",abnormal_data_access,58,0
+7,"Zero Trust, rules only",unauthorised_transfer,39,0
+7,"Zero Trust, rules only",suspicious_login,53,1
+7,"Zero Trust, rules only",beyond_responsibility,82,64
+7,"Zero Trust, neural network (non-explainable)",privilege_misuse,85,59
+7,"Zero Trust, neural network (non-explainable)",compromised_credentials,89,66
+7,"Zero Trust, neural network (non-explainable)",abnormal_data_access,58,23
+7,"Zero Trust, neural network (non-explainable)",unauthorised_transfer,39,28
+7,"Zero Trust, neural network (non-explainable)",suspicious_login,53,20
+7,"Zero Trust, neural network (non-explainable)",beyond_responsibility,82,77
+7,Proposed system,privilege_misuse,85,61
+7,Proposed system,compromised_credentials,89,64
+7,Proposed system,abnormal_data_access,58,18
+7,Proposed system,unauthorised_transfer,39,25
+7,Proposed system,suspicious_login,53,21
+7,Proposed system,beyond_responsibility,82,79
+8,RBAC,privilege_misuse,94,0
+8,RBAC,compromised_credentials,92,0
+8,RBAC,abnormal_data_access,31,0
+8,RBAC,unauthorised_transfer,49,0
+8,RBAC,suspicious_login,40,0
+8,RBAC,beyond_responsibility,82,82
+8,ABAC,privilege_misuse,94,40
+8,ABAC,compromised_credentials,92,31
+8,ABAC,abnormal_data_access,31,3
+8,ABAC,unauthorised_transfer,49,10
+8,ABAC,suspicious_login,40,16
+8,ABAC,beyond_responsibility,82,82
+8,"Zero Trust, rules only",privilege_misuse,94,0
+8,"Zero Trust, rules only",compromised_credentials,92,30
+8,"Zero Trust, rules only",abnormal_data_access,31,0
+8,"Zero Trust, rules only",unauthorised_transfer,49,0
+8,"Zero Trust, rules only",suspicious_login,40,9
+8,"Zero Trust, rules only",beyond_responsibility,82,82
+8,"Zero Trust, neural network (non-explainable)",privilege_misuse,94,84
+8,"Zero Trust, neural network (non-explainable)",compromised_credentials,92,65
+8,"Zero Trust, neural network (non-explainable)",abnormal_data_access,31,10
+8,"Zero Trust, neural network (non-explainable)",unauthorised_transfer,49,30
+8,"Zero Trust, neural network (non-explainable)",suspicious_login,40,26
+8,"Zero Trust, neural network (non-explainable)",beyond_responsibility,82,82
+8,Proposed system,privilege_misuse,94,92
+8,Proposed system,compromised_credentials,92,66
+8,Proposed system,abnormal_data_access,31,15
+8,Proposed system,unauthorised_transfer,49,35
+8,Proposed system,suspicious_login,40,26
+8,Proposed system,beyond_responsibility,82,82
+9,RBAC,privilege_misuse,73,0
+9,RBAC,compromised_credentials,21,0
+9,RBAC,abnormal_data_access,54,0
+9,RBAC,unauthorised_transfer,31,0
+9,RBAC,suspicious_login,58,0
+9,RBAC,beyond_responsibility,35,35
+9,ABAC,privilege_misuse,73,28
+9,ABAC,compromised_credentials,21,7
+9,ABAC,abnormal_data_access,54,11
+9,ABAC,unauthorised_transfer,31,4
+9,ABAC,suspicious_login,58,13
+9,ABAC,beyond_responsibility,35,35
+9,"Zero Trust, rules only",privilege_misuse,73,0
+9,"Zero Trust, rules only",compromised_credentials,21,4
+9,"Zero Trust, rules only",abnormal_data_access,54,0
+9,"Zero Trust, rules only",unauthorised_transfer,31,0
+9,"Zero Trust, rules only",suspicious_login,58,1
+9,"Zero Trust, rules only",beyond_responsibility,35,35
+9,"Zero Trust, neural network (non-explainable)",privilege_misuse,73,60
+9,"Zero Trust, neural network (non-explainable)",compromised_credentials,21,8
+9,"Zero Trust, neural network (non-explainable)",abnormal_data_access,54,23
+9,"Zero Trust, neural network (non-explainable)",unauthorised_transfer,31,20
+9,"Zero Trust, neural network (non-explainable)",suspicious_login,58,31
+9,"Zero Trust, neural network (non-explainable)",beyond_responsibility,35,35
+9,Proposed system,privilege_misuse,73,54
+9,Proposed system,compromised_credentials,21,6
+9,Proposed system,abnormal_data_access,54,16
+9,Proposed system,unauthorised_transfer,31,18
+9,Proposed system,suspicious_login,58,28
+9,Proposed system,beyond_responsibility,35,35
+10,RBAC,privilege_misuse,55,0
+10,RBAC,compromised_credentials,29,0
+10,RBAC,abnormal_data_access,42,0
+10,RBAC,unauthorised_transfer,48,0
+10,RBAC,suspicious_login,63,0
+10,RBAC,beyond_responsibility,71,71
+10,ABAC,privilege_misuse,55,20
+10,ABAC,compromised_credentials,29,7
+10,ABAC,abnormal_data_access,42,3
+10,ABAC,unauthorised_transfer,48,10
+10,ABAC,suspicious_login,63,16
+10,ABAC,beyond_responsibility,71,71
+10,"Zero Trust, rules only",privilege_misuse,55,0
+10,"Zero Trust, rules only",compromised_credentials,29,0
+10,"Zero Trust, rules only",abnormal_data_access,42,0
+10,"Zero Trust, rules only",unauthorised_transfer,48,0
+10,"Zero Trust, rules only",suspicious_login,63,11
+10,"Zero Trust, rules only",beyond_responsibility,71,71
+10,"Zero Trust, neural network (non-explainable)",privilege_misuse,55,43
+10,"Zero Trust, neural network (non-explainable)",compromised_credentials,29,7
+10,"Zero Trust, neural network (non-explainable)",abnormal_data_access,42,14
+10,"Zero Trust, neural network (non-explainable)",unauthorised_transfer,48,34
+10,"Zero Trust, neural network (non-explainable)",suspicious_login,63,33
+10,"Zero Trust, neural network (non-explainable)",beyond_responsibility,71,71
+10,Proposed system,privilege_misuse,55,46
+10,Proposed system,compromised_credentials,29,6
+10,Proposed system,abnormal_data_access,42,13
+10,Proposed system,unauthorised_transfer,48,35
+10,Proposed system,suspicious_login,63,27
+10,Proposed system,beyond_responsibility,71,71
